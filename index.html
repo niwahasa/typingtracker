@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Typing Speed Tracker</title>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <main>
+ <h1>Typing Speed Tracker</h1>
+ <p>Select a user, then type in the box. Speed updates as you type.</p>
+
+ <label for="user">User</label>
+ <select id="user">
+ <option value="user1">User 1</option>
+ <option value="user2">User 2</option>
+ <option value="user3">User 3</option>
+ </select>
+
+ <label for="typing">Typing area</label>
+ <textarea id="typing" placeholder="Start typing here..."
+ autocomplete="off" spellcheck="false"></textarea>
+
+ <p>Characters in text: <strong id="text-count">0</strong></p>
+<p>Character key presses: <strong id="key-count">0</strong></p>
+
+<h2>Time between key presses</h2>
+<div class="timing-table">
+ <table>
+ <thead>
+ <tr>
+ <th>#</th>
+ <th>Character</th>
+ <th>Time since previous key</th>
+ </tr>
+ </thead>
+ <tbody id="timing-rows"></tbody>
+ </table>
+ </div>
+<div class="scores" aria-label="Typing speeds">
+ <div class="score">User 1<strong id="user1-speed">0 WPM</strong></div>
+ <div class="score">User 2<strong id="user2-speed">0 WPM</strong></div>
+ <div class="score">User 3<strong id="user3-speed">0 WPM</strong></div>
+ </div>
+
+ <p id="status" aria-live="polite">Ready to type.</p>
+ <button id="finish" type="button">Finish / pause</button>
+ <button id="download" type="button">Download results</button>
+ <button id="reset" class="secondary" type="button">Reset selected user</button>
+
+ <p><small>Text and results are saved in browser. Download results to save a JSON file. Only text entered in this box is captured.</small></p>
+ </main>
+
+ <script src="typing-speed.js"></script>
+</body>
+</html>
